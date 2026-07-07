@@ -24,17 +24,17 @@ fun CalculatorScreen(modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier
-            .padding(horizontal = 8.dp),
-        verticalArrangement = Arrangement.Bottom
+            .padding(horizontal = 8.dp)
+            .imePadding()
     ) {
         // 显示区域
         DisplayArea(expression, result, isDegree)
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         // DEG/RAD 切换
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             TextButton(onClick = {
@@ -58,11 +58,11 @@ fun CalculatorScreen(modifier: Modifier = Modifier) {
                     expression = engine.expression
                 }
             }
-            Spacer(modifier = Modifier.height(4.dp))
         }
 
-        // 基本按钮区
+        // 基本按钮区（占据剩余空间，自适应高度）
         BasicButtonGrid(
+            modifier = Modifier.weight(1f),
             onInput = { text ->
                 engine.append(text)
                 expression = engine.expression
@@ -88,8 +88,6 @@ fun CalculatorScreen(modifier: Modifier = Modifier) {
                 expression = engine.toggleSign()
             }
         )
-
-        Spacer(modifier = Modifier.height(8.dp))
     }
 }
 
@@ -137,18 +135,20 @@ private fun ScientificPanel(onInput: (String) -> Unit) {
         listOf("ln", "sqrt", "abs", "^"),
         listOf("(", ")", "π", "e")
     )
-    buttons.forEach { row ->
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            row.forEach { label ->
-                CalcButton(
-                    text = label,
-                    modifier = Modifier.weight(1f),
-                    isScientific = true,
-                    onClick = { onInput(label) }
-                )
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        buttons.forEach { row ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                row.forEach { label ->
+                    CalcButton(
+                        text = label,
+                        modifier = Modifier.weight(1f),
+                        isScientific = true,
+                        onClick = { onInput(label) }
+                    )
+                }
             }
         }
     }
@@ -156,6 +156,7 @@ private fun ScientificPanel(onInput: (String) -> Unit) {
 
 @Composable
 private fun BasicButtonGrid(
+    modifier: Modifier = Modifier,
     onInput: (String) -> Unit,
     onClear: () -> Unit,
     onBackspace: () -> Unit,
@@ -171,30 +172,31 @@ private fun BasicButtonGrid(
         listOf("±" to "func", "0" to "num", "." to "num", "=" to "eq")
     )
 
-    buttons.forEach { row ->
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            row.forEach { (label, type) ->
-                CalcButton(
-                    text = label,
-                    modifier = Modifier.weight(1f),
-                    buttonType = type,
-                    onClick = {
-                        when (label) {
-                            "C" -> onClear()
-                            "⌫" -> onBackspace()
-                            "%" -> onPercent()
-                            "±" -> onToggleSign()
-                            "=" -> onCalculate()
-                            else -> onInput(label)
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        buttons.forEach { row ->
+            Row(
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                row.forEach { (label, type) ->
+                    CalcButton(
+                        text = label,
+                        modifier = Modifier.weight(1f),
+                        buttonType = type,
+                        onClick = {
+                            when (label) {
+                                "C" -> onClear()
+                                "⌫" -> onBackspace()
+                                "%" -> onPercent()
+                                "±" -> onToggleSign()
+                                "=" -> onCalculate()
+                                else -> onInput(label)
+                            }
                         }
-                    }
-                )
+                    )
+                }
             }
         }
-        Spacer(modifier = Modifier.height(4.dp))
     }
 }
 
@@ -223,7 +225,7 @@ private fun CalcButton(
 
     Button(
         onClick = onClick,
-        modifier = modifier.aspectRatio(1f).heightIn(min = 48.dp),
+        modifier = modifier.fillMaxHeight().fillMaxWidth(),
         shape = CircleShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
