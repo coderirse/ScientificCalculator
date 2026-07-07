@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 计算器外壳 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,22h48c3.3,0 6,2.7 6,6v52c0,3.3 -2.7,6 -6,6H30c-3.3,0 -6,-2.7 -6,-6V28c0,-3.3 2.7,-6 6,-6z"/>
+
+    <!-- 屏幕 -->
+    <path
+        android:fillColor="#BBDEFB"
+        android:pathData="M34,28h40c1.7,0 3,1.3 3,3v12c0,1.7 -1.3,3 -3,3H34c-1.7,0 -3,-1.3 -3,-3V31c0,-1.7 1.3,-3 3,-3z"/>
+
+    <!-- 屏幕文字 "=" -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M62,34h12v2.5H62zM62,38.5h12V41H62z"/>
+
+    <!-- 按钮第1行 -->
+    <path android:fillColor="#E3F2FD" android:pathData="M34,52h8v8h-8z"/>
+    <path android:fillColor="#E3F2FD" android:pathData="M45,52h8v8h-8z"/>
+    <path android:fillColor="#E3F2FD" android:pathData="M56,52h8v8h-8z"/>
+    <path android:fillColor="#FF8A65" android:pathData="M67,52h8v8h-8z"/>
+
+    <!-- 按钮第2行 -->
+    <path android:fillColor="#E3F2FD" android:pathData="M34,63h8v8h-8z"/>
+    <path android:fillColor="#E3F2FD" android:pathData="M45,63h8v8h-8z"/>
+    <path android:fillColor="#E3F2FD" android:pathData="M56,63h8v8h-8z"/>
+    <path android:fillColor="#FF8A65" android:pathData="M67,63h8v8h-8z"/>
+
+    <!-- 按钮第3行 -->
+    <path android:fillColor="#E3F2FD" android:pathData="M34,74h8v8h-8z"/>
+    <path android:fillColor="#E3F2FD" android:pathData="M45,74h8v8h-8z"/>
+    <path android:fillColor="#E3F2FD" android:pathData="M56,74h8v8h-8z"/>
+    <path android:fillColor="#4CAF50" android:pathData="M67,74h8v8h-8z"/>
+
+    <!-- 按钮符号 -->
+    <path android:fillColor="#1565C0" android:pathData="M36.5,55.5h3v1.5h-3zM37.75,54.5v3.5h-1.5v-3.5z"/>
+    <path android:fillColor="#1565C0" android:pathData="M47.5,56h3v1h-3z"/>
+    <path android:fillColor="#1565C0" android:pathData="M58.5,54.5v1.5h-1.5v1.5h1.5v1.5h1.5v-1.5h1.5v-1.5h-1.5v-1.5z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M69.5,55.5h3v1.5h-3z"/>
+
+    <path android:fillColor="#1565C0" android:pathData="M36.5,66.5h3v1.5h-3z"/>
+    <path android:fillColor="#1565C0" android:pathData="M47.5,66h3v1h-3z"/>
+    <path android:fillColor="#1565C0" android:pathData="M58.5,66h3v1h-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M69,66.5h3v1.5h-3z"/>
+
+    <path android:fillColor="#1565C0" android:pathData="M36.5,77.5h3v1.5h-3z"/>
+    <path android:fillColor="#1565C0" android:pathData="M47.5,78h3v1h-3z"/>
+    <path android:fillColor="#1565C0" android:pathData="M58.5,78h3v1h-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M68.5,77h3v3h-3z"/>
+
+</vector>
